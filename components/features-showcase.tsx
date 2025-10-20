@@ -16,21 +16,21 @@ const features = [
     icon: MessageSquare,
     title: "Voice of the Market",
     description: "Analyze competitor content and market reactions to optimize your campaigns with real insights",
-    status: "coming-soon",
+    status: "live",
     gradient: "from-green-500 to-emerald-600"
   },
   {
     icon: Globe,
     title: "Lokalize",
     description: "Automatically adapt campaigns for different geographic markets with cultural intelligence",
-    status: "coming-soon", 
+    status: "live", 
     gradient: "from-purple-500 to-pink-600"
   },
   {
     icon: Palette,
     title: "Content Studio",
     description: "Create and customize your own content with AI assistance and brand consistency tools",
-    status: "coming-soon",
+    status: "live",
     gradient: "from-orange-500 to-red-600"
   },
   {
@@ -40,13 +40,7 @@ const features = [
     status: "live",
     gradient: "from-teal-500 to-cyan-600"
   },
-  {
-    icon: Zap,
-    title: "Multi-Platform Publishing",
-    description: "Deploy campaigns across Instagram, TikTok, Facebook, and YouTube simultaneously",
-    status: "live",
-    gradient: "from-yellow-500 to-amber-600"
-  }
+
 ]
 
 export function FeaturesShowcase() {

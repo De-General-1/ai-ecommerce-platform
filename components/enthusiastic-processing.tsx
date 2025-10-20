@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
 import { Sparkles, Zap, Target, Rocket, Brain, TrendingUp } from "lucide-react"
+import { useCampaignStore } from "@/lib/campaign-store"
 
 interface EnthusiasticProcessingProps {
   onComplete: (results: any) => void
@@ -22,6 +23,7 @@ export function EnthusiasticProcessing({ onComplete, selectedGoal, files, descri
   const [sparklePositions, setSparklePositions] = useState<Array<{x: number, y: number, delay: number}>>([])
   const [apiCompleted, setApiCompleted] = useState(false)
   const [apiResult, setApiResult] = useState<any>(null)
+  const setSelectedGoalInStore = useCampaignStore((state: { setSelectedGoal: any }) => state.setSelectedGoal)
 
   const phases = [
     {
@@ -71,6 +73,16 @@ export function EnthusiasticProcessing({ onComplete, selectedGoal, files, descri
   ]
 
   useEffect(() => {
+    // Clear localStorage to prevent wrong UI from showing
+    localStorage.removeItem('selectedGoal')
+    
+    // Clear any existing goal first
+    setSelectedGoalInStore(null)
+    
+    // Set the selected goal in Zustand store
+    console.log('Setting goal in store:', selectedGoal?.title)
+    setSelectedGoalInStore(selectedGoal)
+    
     // Generate random sparkle positions
     const sparkles = Array.from({ length: 12 }, (_, i) => ({
       x: Math.random() * 100,
@@ -136,7 +148,7 @@ export function EnthusiasticProcessing({ onComplete, selectedGoal, files, descri
         // Step 3: Create campaign
         const goalTitle = selectedGoal?.title?.trim()
         const endpoint = goalTitle === "Go Viral Globally" 
-          ? "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/comprehensive-campaign"
+          ? "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/global-campaign"
           : "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/simple-campaign"
 
         const apiData = {
@@ -329,7 +341,7 @@ export function EnthusiasticProcessing({ onComplete, selectedGoal, files, descri
                     : 'bg-gradient-to-r from-indigo-50 to-purple-50 border-indigo-200'
                 }`}>
                   <p className="text-lg font-medium text-slate-800 animate-pulse">
-                    {apiCompleted ? "🎉 Campaign Ready! Finalizing results..." : currentMessage}
+                    {apiCompleted ? "Campaign Ready! Finalizing results..." : currentMessage}
                   </p>
                 </div>
 

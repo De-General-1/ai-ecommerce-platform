@@ -13,7 +13,7 @@ export const config = {
       `${BASE_URL}/api/api/simple-capaigns`,
     comprehensiveCampaignUrl:
       process.env.NEXT_PUBLIC_COMPREHENSIVE_CAMPAIGN_URL_ENDPOINT ||
-      `${BASE_URL}/api/comprehensive-campaign`,
+      `${BASE_URL}/api/global-campaign`,
     campaignStatusUrl:
       process.env.NEXT_PUBLIC_CAMPAIGN_STATUS_URL_ENDPOINT ||
       `${BASE_URL}/api/api/simple-capaigns/status`,

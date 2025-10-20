@@ -1,133 +1,151 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ImageIcon, Video, Mail, FileText, Download, Eye } from "lucide-react"
+import { useState, useCallback } from "react";
+import { config } from "@/lib/config";
+import { AssetGenerationRequest, AssetStatusResponse } from "@/lib/types";
 
-interface GeneratedAssetsProps {
-  assets: any
+export interface AssetRequestBody {
+  prompt: string;
+  style?: string;
+  aspect_ratio?: string;
+  user_id?: string;
+  request_id?: string;
 }
 
-export function GeneratedAssets({ assets }: GeneratedAssetsProps) {
-  return (
-    <div className="space-y-6">
-      {/* Image Prompts */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <ImageIcon className="w-5 h-5" />
-            AI Image Prompts
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {assets?.image_prompts?.map((prompt: string, index: number) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <p className="text-sm mb-3">{prompt}</p>
-              <div className="flex gap-2">
-                <Button size="sm">Generate Image</Button>
-                {/* <Button variant="outline" size="sm">
-                  <Eye className="w-4 h-4 mr-2" />
-                  Preview
-                </Button> */}
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+export function useAssetGeneration() {
+  const [statuses, setStatuses] = useState<Map<string, AssetStatusResponse>>(new Map());
+  const [loading, setLoading] = useState<Map<string, boolean>>(new Map());
+  const [errors, setErrors] = useState<Map<string, string | null>>(new Map());
+  const [isPolling, setIsPolling] = useState<Map<string, boolean>>(new Map());
 
-      {/* Video Scripts */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Video className="w-5 h-5" />
-            Video Scripts
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {assets?.video_scripts?.map((script: any, index: number) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <div className="flex items-center justify-between mb-3">
-                <Badge variant="secondary">{script.type}</Badge>
-                <Button variant="ghost" size="sm">
-                  <Download className="w-4 h-4 mr-2" />
-                  Download
-                </Button>
-              </div>
-              <p className="text-sm">{script.content}</p>
-              <div className="flex gap-2 mt-3">
-                <Button size="sm">Use Script</Button>
-                {/* <Button variant="outline" size="sm">
-                  Edit
-                </Button> */}
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+  const validateRequestBody = (body: AssetRequestBody): Required<AssetRequestBody> => {
+    if (!body.prompt || body.prompt.length < 10 || body.prompt.length > 1000) {
+      throw new Error("Prompt must be between 10 and 1000 characters");
+    }
+    return {
+      prompt: body.prompt,
+      style: body.style || "natural",
+      aspect_ratio: body.aspect_ratio || "1:1",
+      user_id: body.user_id || "anonymous",
+      request_id: body.request_id || crypto?.randomUUID?.() || `req_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+    };
+  };
 
-      {/* Email Templates */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Mail className="w-5 h-5" />
-            Email Templates
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {assets?.email_templates?.map((template: any, index: number) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <div className="mb-3">
-                <h4 className="font-medium">Subject Line</h4>
-                <p className="text-sm text-muted-foreground">{template.subject}</p>
-              </div>
-              <div className="mb-3">
-                <h4 className="font-medium">Email Body</h4>
-                <p className="text-sm text-muted-foreground">{template.body}</p>
-              </div>
-              <div className="flex gap-2">
-                <Button size="sm">Use Template</Button>
-                {/* <Button variant="outline" size="sm">
-                  Customize
-                </Button> */}
-                <Button variant="outline" size="sm">
-                  <Download className="w-4 h-4 mr-2" />
-                  Export
-                </Button>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+  const generateAsset = useCallback(async (body: AssetRequestBody) => {
+    const validatedBody = validateRequestBody(body);
+    const requestId = validatedBody.request_id;
+    setLoading((prev) => new Map(prev).set(requestId, true));
+    setErrors((prev) => new Map(prev).set(requestId, null));
+    setStatuses((prev) => new Map(prev).set(requestId, { ...validatedBody, status: "pending", created_at: new Date().toISOString() }));
 
-      {/* Blog Outlines */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <FileText className="w-5 h-5" />
-            Blog Post Outlines
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {assets?.blog_outlines?.map((outline: any, index: number) => (
-            <div key={index} className="p-4 border rounded-lg">
-              <h4 className="font-medium mb-3">{outline.title}</h4>
-              <div className="space-y-2 mb-4">
-                {outline.points?.map((point: string, pointIndex: number) => (
-                  <div key={pointIndex} className="flex items-start gap-2">
-                    <span className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
-                    <p className="text-sm">{point}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <Button size="sm">Write Blog Post</Button>
-                <Button variant="outline" size="sm">
-                  Expand Outline
-                </Button>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-    </div>
-  )
+    try {
+      console.log("Sending POST request to:", `${config.api.baseUrl}/api/assets`, "Body:", validatedBody);
+      const res = await fetch(`/api/assets`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validatedBody),
+      });
+      const contentType = res.headers.get("content-type");
+      if (!res.ok) {
+        const text = await res.text();
+        console.error("POST Error Response:", res.status, res.statusText, text);
+        throw new Error(`Failed to request asset generation: ${res.status} ${res.statusText} - ${text.slice(0, 200)}`);
+      }
+      let data;
+      if (contentType?.includes("application/xml")) {
+        const text = await res.text();
+        console.warn("Received XML response, parsing manually:", text);
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(text, "application/xml");
+        const messageId = xmlDoc.querySelector("MessageId")?.textContent;
+        if (!messageId) {
+          throw new Error("Failed to parse XML response: Missing MessageId");
+        }
+        data = { message: "Image generation request queued", request_id: requestId };
+      } else if (contentType?.includes("application/json")) {
+        data = await res.json();
+      } else {
+        const text = await res.text();
+        console.error("Non-JSON/XML POST Response:", contentType, text);
+        throw new Error(`Unexpected response format: Expected JSON or XML, received ${contentType} - ${text.slice(0, 200)}`);
+      }
+      console.log("POST Success Response:", data);
+      setStatuses((prev) => new Map(prev).set(requestId, { ...validatedBody, ...data, request_id: requestId, status: "pending", created_at: new Date().toISOString() }));
+      startPolling(requestId);
+      return { request_id: requestId };
+    } catch (e: any) {
+      console.error("Generate Asset Error:", e);
+      setErrors((prev) => new Map(prev).set(requestId, e.message || "Unknown error"));
+      setLoading((prev) => new Map(prev).set(requestId, false));
+      throw e;
+    }
+  }, []);
+
+  const pollStatus = useCallback(async (requestId: string, maxAttempts = 30, interval = 5000) => {
+    let attempts = 0;
+
+    const poll = async () => {
+      if (attempts >= maxAttempts) {
+        setErrors((prev) => new Map(prev).set(requestId, "Polling timeout: Image generation took too long"));
+        setLoading((prev) => new Map(prev).set(requestId, false));
+        setIsPolling((prev) => new Map(prev).set(requestId, false));
+        return;
+      }
+
+      try {
+        console.log("Polling GET request for:", `${config.api.baseUrl}/api/assets/${requestId}`);
+        const res = await fetch(`/api/assets/${requestId}`);
+        const contentType = res.headers.get("content-type");
+        if (!res.ok) {
+          const text = await res.text();
+          console.error("GET Error Response:", res.status, res.statusText, text);
+          throw new Error(`Failed to fetch asset status: ${res.status} ${res.statusText} - ${text.slice(0, 200)}`);
+        }
+        if (!contentType?.includes("application/json")) {
+          const text = await res.text();
+          console.error("Non-JSON GET Response:", contentType, text);
+          throw new Error(`Unexpected response format: Expected JSON, received ${contentType} - ${text.slice(0, 200)}`);
+        }
+        const data: AssetStatusResponse = await res.json();
+        console.log("GET Success Response:", data);
+        setStatuses((prev) => new Map(prev).set(requestId, data));
+
+        if (data.status === "completed" || data.status === "failed") {
+          setLoading((prev) => new Map(prev).set(requestId, false));
+          setIsPolling((prev) => new Map(prev).set(requestId, false));
+          if (data.status === "failed") {
+            setErrors((prev) => new Map(prev).set(requestId, "Image generation failed"));
+          }
+        } else {
+          attempts++;
+          setTimeout(poll, interval);
+        }
+      } catch (e: any) {
+        console.error("Poll Error:", e);
+        attempts++;
+        if (attempts >= maxAttempts) {
+          setErrors((prev) => new Map(prev).set(requestId, e.message || "Failed to fetch asset status"));
+          setLoading((prev) => new Map(prev).set(requestId, false));
+          setIsPolling((prev) => new Map(prev).set(requestId, false));
+        } else {
+          setTimeout(poll, interval);
+        }
+      }
+    };
+
+    poll();
+  }, []);
+
+  const startPolling = useCallback((requestId: string) => {
+    setIsPolling((prev) => new Map(prev).set(requestId, true));
+    pollStatus(requestId);
+  }, [pollStatus]);
+
+  return {
+    statuses,
+    loading,
+    errors,
+    isPolling,
+    generateAsset,
+    startPolling,
+    setStatuses,
+  };
 }

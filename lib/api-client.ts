@@ -51,6 +51,27 @@ export interface CampaignStatusResponse {
   visual_assets?: any;
 }
 
+export interface AssetGenerationRequest {
+  prompt: string;
+  style: string;
+  aspect_ratio: string;
+  user_id: string;
+  request_id: string;
+}
+
+export interface AssetStatusResponse {
+  request_id: string;
+  status: "pending" | "completed" | "failed";
+  user_id: string;
+  prompt: string;
+  style: string;
+  aspect_ratio: string;
+  created_at: string;
+  generated_at?: string;
+  s3_key?: string;
+  s3_url?: string;
+}
+
 // API functions for the new backend
 export const apiClient = {
   // Get presigned URL for S3 upload
@@ -130,5 +151,33 @@ export const apiClient = {
       timestamp: new Date().toISOString(),
     });
     localStorage.setItem("campaigns", JSON.stringify(campaigns));
+  },
+
+  // Generate asset
+  async generateAsset(
+    requestData: AssetGenerationRequest
+  ): Promise<{ request_id: string }> {
+    const response = await fetch(`${config.api.baseUrl}/api/assets`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(requestData),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Asset generation failed: ${response.status}`);
+    }
+
+    return { request_id: requestData.request_id };
+  },
+
+  // Get asset status
+  async getAssetStatus(requestId: string): Promise<AssetStatusResponse> {
+    const response = await fetch(`${config.api.baseUrl}/api/assets/${requestId}`);
+
+    if (!response.ok) {
+      throw new Error(`Asset status request failed: ${response.status}`);
+    }
+
+    return response.json();
   },
 };

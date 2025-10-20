@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Rocket, TrendingUp, Search, Palette, Zap, Globe, Users, BarChart3 } from "lucide-react"
+import { useCampaignStore } from "@/lib/campaign-store"
 
 interface Goal {
   id: string
@@ -51,8 +52,11 @@ export function GoalSelection({ onGoalSelect }: GoalSelectionProps) {
       .catch(() => setLoading(false))
   }, [])
 
+  const setSelectedGoalInStore = useCampaignStore((state) => state.setSelectedGoal)
+
   const handleGoalSelect = (goal: Goal) => {
     setSelectedGoal(goal)
+    setSelectedGoalInStore(goal)
     // Navigate to setup page with goal data
     const goalData = encodeURIComponent(JSON.stringify(goal))
     const teamData = encodeURIComponent(JSON.stringify([

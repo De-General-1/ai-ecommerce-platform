@@ -3,34 +3,34 @@
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { EnhancedResults } from "@/components/enhanced-results"
-
+import { GlobalResults } from "@/components/global-results"
+import { EnhancedCampaignData } from "@/lib/types"
+import { useCampaignStore } from "@/lib/campaign-store"
 
 export default function CampaignResultsPage() {
   const router = useRouter()
-  const [results, setResults] = useState<any>(null)
-  const [campaignData, setCampaignData] = useState<any>(null)
+  const [campaignData, setCampaignData] = useState<EnhancedCampaignData | null>(null)
+  const selectedGoal = useCampaignStore((state: any) => state.selectedGoal)
+  const isGlobalCampaign = useCampaignStore((state: { isGlobalCampaign: () => any }) => state.isGlobalCampaign())
+  
+  console.log('Results page - selectedGoal:', selectedGoal?.title)
+  console.log('Results page - isGlobalCampaign:', isGlobalCampaign)
 
   useEffect(() => {
     const resultsData = localStorage.getItem('campaignResults')
-    const campaignInfo = localStorage.getItem('campaignData')
     
-    if (resultsData && campaignInfo) {
-      setResults(JSON.parse(resultsData))
-      setCampaignData(JSON.parse(campaignInfo))
+    if (resultsData) {
+      const parsedData = JSON.parse(resultsData)
+      setCampaignData(parsedData)
     } else {
       router.push('/campaign')
     }
+
+    // Prevent going back to processing by clearing history
+    window.history.replaceState(null, '', '/campaign/results')
   }, [router])
 
-  const handleReset = () => {
-    localStorage.removeItem('campaignData')
-    localStorage.removeItem('campaignResults')
-    router.push('/campaign')
-  }
-
-
-
-  if (!results || !campaignData) {
+  if (!campaignData) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="text-center space-y-4">
@@ -46,12 +46,7 @@ export default function CampaignResultsPage() {
     )
   }
 
-  return (
-    <EnhancedResults
-      results={results}
-      selectedGoal={campaignData.goal}
-      aiTeam={campaignData.team}
-      onReset={handleReset}
-    />
-  )
+  return isGlobalCampaign ? 
+    <GlobalResults campaignData={campaignData} /> : 
+    <EnhancedResults campaignData={campaignData} />
 }

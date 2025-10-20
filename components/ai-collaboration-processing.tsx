@@ -131,49 +131,78 @@ export function AICollaborationProcessing({
       let endpoint;
       
       if (goalTitle === "Go Viral Globally") {
-        endpoint = "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/comprehensive-campaign";
+        endpoint = "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/global-campaign";
       } else if (goalTitle === "Create Viral Content & Launch") {
         endpoint = "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/simple-campaign";
       } else {
         endpoint = "https://u4xf9rvuwj.execute-api.eu-west-1.amazonaws.com/dev/api/campaigns";
       }
 
-      const campaignData = {
-        product_info: {
-          name: product.name,
-          description: product.description,
-          category: category.toLowerCase(),
-          price: "$299.99",
-          key_features: [
-            "High-quality materials",
-            "Premium design",
-            "Excellent performance",
-            "User-friendly interface"
-          ]
-        },
-        s3_info: {
-          bucket: "degenerals-mi-dev-images",
-          key: imageKey
-        },
-        target_markets: {
-          markets: ["North America", "Europe", "Asia"]
-        },
-        campaign_objectives: {
-          target_audience: "Tech enthusiasts, professionals, early adopters",
-          target_age_range: "25-55",
-          platform_preferences: ["Instagram", "TikTok", "YouTube", "LinkedIn"],
-          income_level: "middle to upper",
-          geographic_focus: "Global",
-          campaign_duration: "30 days",
-          budget: "$50,000",
-          primary_goal: "Increase brand awareness and drive sales",
-          secondary_goals: [
-            "Build social media engagement",
-            "Generate user-generated content",
-            "Establish thought leadership"
-          ]
-        }
-      };
+      let campaignData;
+      
+      if (goalTitle === "Go Viral Globally") {
+        campaignData = {
+          product_info: {
+            name: product.name,
+            description: product.description,
+            category: category.toLowerCase(),
+            price: "$299.99",
+            key_features: ["ANC", "30-hour battery", "Bluetooth 5.0"]
+          },
+          s3_info: {
+            bucket: "degenerals-mi-dev-images",
+            key: imageKey
+          },
+          target_markets: {
+            markets: ["North America", "Europe", "Asia"]
+          },
+          campaign_objectives: {
+            target_audience: "Tech enthusiasts, professionals",
+            target_age_range: "25-55",
+            platform_preferences: ["Instagram", "TikTok", "YouTube"],
+            campaign_duration: "30 days",
+            budget: "$50,000",
+            primary_goal: "Increase brand awareness"
+          }
+        };
+      } else {
+        campaignData = {
+          product_info: {
+            name: product.name,
+            description: product.description,
+            category: category.toLowerCase(),
+            price: "$299.99",
+            key_features: [
+              "High-quality materials",
+              "Premium design",
+              "Excellent performance",
+              "User-friendly interface"
+            ]
+          },
+          s3_info: {
+            bucket: "degenerals-mi-dev-images",
+            key: imageKey
+          },
+          target_markets: {
+            markets: ["North America", "Europe", "Asia"]
+          },
+          campaign_objectives: {
+            target_audience: "Tech enthusiasts, professionals, early adopters",
+            target_age_range: "25-55",
+            platform_preferences: ["Instagram", "TikTok", "YouTube", "LinkedIn"],
+            income_level: "middle to upper",
+            geographic_focus: "Global",
+            campaign_duration: "30 days",
+            budget: "$50,000",
+            primary_goal: "Increase brand awareness and drive sales",
+            secondary_goals: [
+              "Build social media engagement",
+              "Generate user-generated content",
+              "Establish thought leadership"
+            ]
+          }
+        };
+      }
 
       console.log(`DEBUG: Selected goal title: "${goalTitle}"`);  
       console.log(`DEBUG: Using endpoint: ${endpoint}`);

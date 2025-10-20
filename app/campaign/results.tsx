@@ -5,25 +5,23 @@ import { useRouter } from "next/navigation"
 import { EnhancedResults } from "@/components/enhanced-results"
 import { CampaignHeader } from "@/components/campaign-header"
 import { ModernStepIndicator } from "@/components/modern-step-indicator"
+import { EnhancedCampaignData } from "@/lib/types"
 
 export default function ResultsPage() {
   const router = useRouter()
-  const [selectedGoal, setSelectedGoal] = useState<any>(null)
-  const [aiTeam, setAiTeam] = useState<any[]>([])
-  const [analysisResults, setAnalysisResults] = useState<any>(null)
+  const [campaignData, setCampaignData] = useState<EnhancedCampaignData | null>(null)
 
   useEffect(() => {
-    const storedGoal = sessionStorage.getItem('selectedGoal')
-    const storedTeam = sessionStorage.getItem('aiTeam')
     const storedResults = sessionStorage.getItem('analysisResults')
     
-    if (storedGoal && storedTeam && storedResults) {
-      setSelectedGoal(JSON.parse(storedGoal))
-      setAiTeam(JSON.parse(storedTeam))
-      setAnalysisResults(JSON.parse(storedResults))
+    if (storedResults) {
+      setCampaignData(JSON.parse(storedResults))
     } else {
       router.push('/campaign/goal')
     }
+
+    // Prevent going back to processing by clearing history
+    window.history.replaceState(null, '', '/campaign/results')
   }, [router])
 
   const handleReset = () => {
@@ -36,7 +34,7 @@ export default function ResultsPage() {
     router.push('/campaign/goal')
   }
 
-  if (!selectedGoal || aiTeam.length === 0 || !analysisResults) {
+  if (!campaignData) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
@@ -53,12 +51,7 @@ export default function ResultsPage() {
           <ModernStepIndicator currentStep={3} />
           
           <div className="mt-16">
-            <EnhancedResults 
-              results={analysisResults} 
-              selectedGoal={selectedGoal}
-              aiTeam={aiTeam}
-              onReset={handleReset} 
-            />
+            <EnhancedResults campaignData={campaignData} />
           </div>
         </div>
       </main>

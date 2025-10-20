@@ -63,7 +63,7 @@ export function SmartDataCollection({ selectedGoal, aiTeam, onComplete }: SmartD
     { id: "asia-pacific", name: "Asia Pacific", flag: "🇯🇵", cost: 15 },
     { id: "latin-america", name: "Latin America", flag: "🇧🇷", cost: 10 },
     { id: "middle-east", name: "Middle East", flag: "🇦🇪", cost: 14 },
-    { id: "africa", name: "Africa", flag: "🇿🇦", cost: 11 }
+    { id: "africa", name: "Africa", flag: "Gh", cost: 11 }
   ]
 
   const addRegion = (regionId: string) => {

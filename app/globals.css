@@ -16,7 +16,7 @@
   --secondary-foreground: oklch(1 0 0); /* #ffffff */
   --muted: oklch(0.98 0 0); /* #f8fafc - slate-50 */
   --muted-foreground: oklch(0.45 0.02 240); /* #64748b - slate-500 */
-  --accent: oklch(0.45 0.15 160); /* #059669 - emerald-600 */
+  --accent: oklch(0.95 0.02 240); /* #f1f5f9 - slate-100 */
   --accent-foreground: oklch(1 0 0); /* #ffffff */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);

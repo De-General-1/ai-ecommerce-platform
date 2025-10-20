@@ -36,7 +36,7 @@ export function ContentIdeas({ ideas }: ContentIdeasProps) {
               <h4 className="font-medium mb-2">Caption</h4>
               <div className="bg-muted/50 p-3 rounded-lg">
                 <p className="text-sm">{idea.caption}</p>
-                <Button variant="ghost" size="sm" className="mt-2 h-8" onClick={() => copyToClipboard(idea.caption)}>
+                <Button variant="ghost" size="sm" className="mt-2 h-8 hover:bg-white/10" onClick={() => copyToClipboard(idea.caption)}>
                   <Copy className="w-4 h-4 mr-2" />
                   Copy Caption
                 </Button>
@@ -56,7 +56,7 @@ export function ContentIdeas({ ideas }: ContentIdeasProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                className="mt-2 h-8"
+                className="mt-2 h-8 hover:bg-white/10"
                 onClick={() => copyToClipboard(idea.hashtags?.join(" ") || "")}
               >
                 <Copy className="w-4 h-4 mr-2" />

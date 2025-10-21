@@ -1,47 +1,49 @@
 "use client"
 
 import Link from "next/link"
-import { Github, Twitter, Linkedin, Mail } from "lucide-react"
+import { useRouter, usePathname } from "next/navigation"
+import { Github, Twitter, Linkedin, Mail, ArrowLeft } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const footerLinks = {
   product: [
-    { name: "Features", href: "/features" },
-    { name: "Pricing", href: "/pricing" },
-    { name: "API", href: "/api" },
-    { name: "Integrations", href: "/integrations" }
+    { name: "Features", href: "/#features" },
+    { name: "Pricing", href: "/pricing" }
   ],
   company: [
     { name: "About", href: "/about" },
-    { name: "Blog", href: "/blog" },
-    { name: "Careers", href: "/careers" },
-    { name: "Contact", href: "/contact" }
-  ],
-  resources: [
-    { name: "Documentation", href: "/docs" },
-    { name: "Help Center", href: "/help" },
-    { name: "Community", href: "/community" },
-    { name: "Status", href: "/status" }
-  ],
-  legal: [
-    { name: "Privacy", href: "/privacy" },
-    { name: "Terms", href: "/terms" },
-    { name: "Security", href: "/security" },
-    { name: "Cookies", href: "/cookies" }
+    { name: "Documentation", href: "/docs" }
   ]
 }
 
 const socialLinks = [
-  { name: "Twitter", href: "#", icon: Twitter },
-  { name: "LinkedIn", href: "#", icon: Linkedin },
-  { name: "GitHub", href: "#", icon: Github },
-  { name: "Email", href: "mailto:hello@aicommerce.com", icon: Mail }
+  { name: "Email", href: "mailto:christian.solomon@amalitech.com", icon: Mail },
+  { name: "GitHub", href: "https://github.com/Amali-Tech/strategIQ-ai", icon: Github }
 ]
 
 export function Footer() {
+  const router = useRouter()
+  const pathname = usePathname()
+  
+  const showBackButton = pathname !== '/'
+  
   return (
     <footer className="bg-slate-900 text-white">
       <div className="container mx-auto px-4 py-16">
-        <div className="grid lg:grid-cols-5 gap-8">
+        {/* Back Button */}
+        {showBackButton && (
+          <div className="mb-8">
+            <Button
+              onClick={() => router.back()}
+              variant="outline"
+              className="bg-slate-800 border-slate-700 text-white hover:bg-slate-700 hover:text-white"
+            >
+              <ArrowLeft className="w-4 h-4 mr-2" />
+              Go Back
+            </Button>
+          </div>
+        )}
+        <div className="grid lg:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="text-2xl font-bold text-white">
@@ -93,35 +95,11 @@ export function Footer() {
               ))}
             </ul>
           </div>
-
-          <div>
-            <h3 className="font-semibold mb-4">Resources</h3>
-            <ul className="space-y-2">
-              {footerLinks.resources.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-slate-400 hover:text-white transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-slate-800 mt-12 pt-8 text-center">
           <div className="text-slate-400 text-sm">
             © 2025 AI E-Commerce Growth Agent. All rights reserved. Powered by De-Generals.
-          </div>
-          <div className="flex space-x-6 mt-4 md:mt-0">
-            {footerLinks.legal.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-slate-400 hover:text-white text-sm transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
           </div>
         </div>
       </div>

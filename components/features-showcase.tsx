@@ -45,7 +45,7 @@ const features = [
 
 export function FeaturesShowcase() {
   return (
-    <section className="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
+    <section id="features" className="py-24 bg-gradient-to-br from-slate-50 to-blue-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <Badge variant="outline" className="mb-6">Complete Marketing Suite</Badge>

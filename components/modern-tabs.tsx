@@ -34,12 +34,12 @@ const tabConfig = [
     icon: Palette, 
     description: "Generated marketing assets"
   },
-  {
-    value: "videos",
-    label: "Videos",
-    icon: Video,
-    description: "Related YouTube content"
-  }
+  // {
+  //   value: "videos",
+  //   label: "Videos",
+  //   icon: Video,
+  //   description: "Related YouTube content"
+  // }
 ]
 
 export function ModernTabs({ activeTab, onTabChange, children }: ModernTabsProps) {

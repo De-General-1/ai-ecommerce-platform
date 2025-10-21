@@ -109,17 +109,22 @@ export function GoalSelection({ onGoalSelect }: GoalSelectionProps) {
           return (
             <Card
               key={goal.id}
-              className={`relative overflow-hidden border-2 cursor-pointer transition-all duration-300 hover:shadow-2xl group ${
+              className={`relative overflow-hidden border-2 cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] hover:-translate-y-1 group ${
                 isSelected 
                   ? 'border-blue-500 shadow-2xl scale-105' 
-                  : 'border-slate-200 hover:border-blue-300'
+                  : 'border-slate-200 hover:border-blue-400'
               }`}
               onMouseEnter={() => setHoveredGoal(goal.id)}
               onMouseLeave={() => setHoveredGoal(null)}
               onClick={() => handleGoalSelect(goal)}
             >
               {/* Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br from-blue-50 to-slate-50 opacity-0 group-hover:opacity-50 transition-opacity duration-300`}></div>
+              <div className={`absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-50 opacity-0 group-hover:opacity-70 transition-opacity duration-300`}></div>
+              
+              {/* Hover Glow Effect */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 blur-xl"></div>
+              </div>
               
               <CardContent className="p-8 relative">
                 {/* Header */}

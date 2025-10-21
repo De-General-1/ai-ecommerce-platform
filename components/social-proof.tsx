@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const testimonials = [
   {
-    name: "Sarah Chen",
+    name: "Clara Borlu",
     role: "E-commerce Director",
     company: "StyleCraft",
     avatar: "/placeholder-user.jpg",
@@ -14,7 +14,7 @@ const testimonials = [
     rating: 5
   },
   {
-    name: "Marcus Rodriguez", 
+    name: "Christian Solomon", 
     role: "Marketing Manager",
     company: "TechGear Pro",
     avatar: "/placeholder-user.jpg",
@@ -22,7 +22,7 @@ const testimonials = [
     rating: 5
   },
   {
-    name: "Emma Thompson",
+    name: "Karim ElSafty",
     role: "Founder",
     company: "Artisan Goods",
     avatar: "/placeholder-user.jpg", 
@@ -40,7 +40,7 @@ const stats = [
   },
   {
     icon: Users,
-    value: "100",
+    value: "50",
     label: "Active Creators",
     color: "text-blue-600"
   },

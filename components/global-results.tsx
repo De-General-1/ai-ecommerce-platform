@@ -784,7 +784,7 @@ export function GlobalResults({ campaignData }: GlobalResultsProps) {
                 </Card>
               </div>
 
-              <Card>
+              {/* <Card>
                 <CardHeader>
                   <CardTitle>Related YouTube Content</CardTitle>
                 </CardHeader>
@@ -813,7 +813,7 @@ export function GlobalResults({ campaignData }: GlobalResultsProps) {
                     ))}
                   </div>
                 </CardContent>
-              </Card>
+              </Card> */}
             </div>
           </TabsContent>
         </Tabs>

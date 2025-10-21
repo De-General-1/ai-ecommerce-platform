@@ -787,7 +787,7 @@ export function EnhancedResults({ campaignData }: EnhancedResultsProps) {
                 </Card>
               </div>
 
-              <Card>
+              {/* <Card>
                 <CardHeader>
                   <CardTitle>Related YouTube Content</CardTitle>
                 </CardHeader>
@@ -816,7 +816,7 @@ export function EnhancedResults({ campaignData }: EnhancedResultsProps) {
                     ))}
                   </div>
                 </CardContent>
-              </Card>
+              </Card> */}
             </div>
           </TabsContent>
         </Tabs>

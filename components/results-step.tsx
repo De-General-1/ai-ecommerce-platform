@@ -5,14 +5,14 @@ import { TabsContent } from "@/components/ui/tabs"
 import { AnalyticsDashboard } from "@/components/analytics-dashboard"
 import { CampaignCards } from "@/components/campaign-cards"
 import { ContentIdeas } from "@/components/content-ideas"
-import { GeneratedAssets } from "@/components/generated-assets"
+
 import { SuccessHero } from "@/components/success-hero"
 import { ResultsActions } from "@/components/results-actions"
 import { ModernTabs } from "@/components/modern-tabs"
 import { OverviewStats } from "@/components/overview-stats"
 import { Button } from "@/components/ui/button"
 import { Video } from "lucide-react"
-import { useProductData } from "@/lib/queries"
+
 
 interface ResultsStepProps {
   results: any
@@ -21,22 +21,9 @@ interface ResultsStepProps {
 
 export function ResultsStep({ results, onReset }: ResultsStepProps) {
   const [activeTab, setActiveTab] = useState("overview")
-  const [imageHash, setImageHash] = useState<string | null>(null)
   
-  // Get stored image hash for background refetching
-  useEffect(() => {
-    const stored = localStorage.getItem('imageHashes')
-    if (stored) {
-      const hashes = JSON.parse(stored)
-      setImageHash(hashes[0])
-    }
-  }, [])
-  
-  // Background refetch of product data
-  const productDataQuery = useProductData(imageHash, !!imageHash)
-  
-  // Use fresh data if available, fallback to passed results
-  const displayResults = productDataQuery.data || results
+  // Use passed results directly
+  const displayResults = results
 
   const handleExport = (format: "pdf" | "csv" | "json") => {
     const data = JSON.stringify(displayResults, null, 2)
@@ -64,7 +51,7 @@ export function ResultsStep({ results, onReset }: ResultsStepProps) {
         campaignCount={displayResults.parsedCampaigns?.campaigns?.length || 0}
         avgEngagementScore={avgEngagementScore}
         contentIdeasCount={contentIdeas.length}
-        isRefreshing={productDataQuery.isFetching}
+        isRefreshing={false}
       />
 
       <div className="container mx-auto px-4 py-16">
@@ -92,10 +79,13 @@ export function ResultsStep({ results, onReset }: ResultsStepProps) {
             </TabsContent>
 
             <TabsContent value="assets" className="p-8">
-              <GeneratedAssets assets={displayResults.parsedCampaigns?.generated_assets || {}} />
+              <div className="text-center py-12">
+                <h3 className="text-2xl font-bold text-slate-900 mb-4">Generated Assets</h3>
+                <p className="text-slate-600">Asset generation feature coming soon...</p>
+              </div>
             </TabsContent>
 
-            <TabsContent value="videos" className="p-8">
+            {/* <TabsContent value="videos" className="p-8">
               <div className="space-y-8">
                 <div className="text-center">
                   <div className="inline-flex items-center gap-3 px-6 py-3 bg-red-50 rounded-full border border-red-200 mb-4">
@@ -183,7 +173,7 @@ export function ResultsStep({ results, onReset }: ResultsStepProps) {
                   </div>
                 )}
               </div>
-            </TabsContent>
+            </TabsContent> */}
           </ModernTabs>
         </div>
       </div>
